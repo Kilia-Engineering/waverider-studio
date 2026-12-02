@@ -24,11 +24,6 @@ if os.path.exists('/mnt/project'):
     sys.path.insert(0, '/mnt/project')
 sys.path.insert(0, script_dir)
 
-# Lazy imports - only import when needed to prevent Windows import errors
-# These will be imported in the worker thread
-# from optimization_engine import WaveriderProblem
-# from optimization_utils import OptimizationResults
-
 
 class OptimizationWorker(QThread):
     """Worker thread for running optimization in background"""

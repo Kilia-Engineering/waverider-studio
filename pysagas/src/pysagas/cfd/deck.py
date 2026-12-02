@@ -33,11 +33,6 @@ class AbstractDeck(ABC):
         """Load the deck from csv."""
         pass
 
-    # @abstractmethod
-    # def interpolate(self, **kwargs):
-    #     # TODO - implement with scipy.interpolate.interpn
-    #     pass
-
 
 class Deck(AbstractDeck):
     TYPE = "deck"

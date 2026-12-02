@@ -102,7 +102,6 @@ def test_cart3d_wedge():
 
 
 if __name__ == "__main__":
-    # cart3d_fd("tests/data")
     np.seterr(all="ignore")
     data_path = "tests/data"
     run_main(data_path)

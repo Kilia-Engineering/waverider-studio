@@ -98,8 +98,6 @@ def process_components_file(
 
     # get active view
     spreadSheetView1 = GetActiveViewOrCreate("SpreadSheetView")
-    # uncomment following to set a specific view size
-    # spreadSheetView1.ViewSize = [400, 400]
 
     # show data in view
     componentsipltDisplay = Show(componentsiplt, spreadSheetView1)

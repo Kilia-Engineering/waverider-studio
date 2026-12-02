@@ -193,8 +193,6 @@ class waverider():
         +-------------------------------------------------------------------+
         '''
         # create an interpolation object for upper surface curve and curved part of the shockwave:
-        # self.Interpolate_Upper_Surface
-        # self.Interpolate_Shockwave
         self.Create_Interpolated_Upper_Surface(n=n_upper_surface)
         self.Create_Interpolated_Shockwave(n=n_shockwave)
 
@@ -486,7 +484,6 @@ class waverider():
                 self.local_intersections_us[i,1]=self.Interpolate_Upper_Surface(z)
             else:
                 first_derivative,_,_=self.Get_First_Derivative(z)
-                # print(first_derivative)
                 intersection=self.Intersection_With_Upper_Surface(first_derivative=first_derivative,z_s=float(z),y_s=float(self.y_local_shockwave[i,:]))
                 self.local_intersections_us[i,:]=intersection
 

@@ -438,14 +438,7 @@ def evaluate_objective(x: dict) -> dict:
 
     else:
         # Simulation failed
-        # funcs = {}
         loads_dict = {"C_L-entire": 0, "C_D-entire": 1}
-        # funcs = obj_cb(
-        #     loads_dict=loads_dict,
-        #     volmass=volmass,
-        #     properties=properties,
-        #     cog=cog,
-        # )
         failed = True
 
     if failed:

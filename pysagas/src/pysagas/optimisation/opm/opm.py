@@ -289,7 +289,6 @@ def _run_simulation():
             )
 
     # Run OPM solver
-    # if solver is None:
     solver = OPM(cells=cells, freestream=fs_flow, verbosity=verbose)
 
     if verbose > 0:
@@ -313,7 +312,6 @@ def _run_sensitivities():
     # Load cells from geometry
     if cells is None:
         try:
-            # cells = PyMesh.load_from_file(geom_filename, verbosity=verbose, **_parser_kwargs)
             cells = PyMesh.load_from_file(
                 filepath=geom_filename,
                 geom_sensitivities=sens_filename,
@@ -341,19 +339,6 @@ def _run_sensitivities():
 
     # Non-dimensionalise
     coef_sens = F_sense / (fs_flow.q * _A_ref)
-
-    # # Run OPM solver for coefficients
-    # if solver is None:
-    #     solver = OPM(cells=cells, freestream=fs_flow, verbosity=0)
-
-    # # TODO - how will sens combining be handled? Need to use merged STL
-    # # TODO - remove hard coding below
-    # if verbose > 0:
-    #     print("  Running OPM sensitivity flow solver.")
-    # sens_results = solver.solve_sens(sensitivity_filepath="nose_sensitivity.csv")
-
-    # # Non-dimensionalise
-    # coef_sens = sens_results.f_sens / (fs_flow.q * _A_ref)
 
     # Construct coefficient dictionary
     CL, CD, Cm = aero.coefficients()

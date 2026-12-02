@@ -456,6 +456,5 @@ class SensitivityResults:
         cf_sens.rename(
             columns={"dFx/dp": "dCD", "dFy/dp": "dCL", "dFz/dp": "dCZ"}, inplace=True
         )
-        # cm_sens.rename(columns={"dMx/dp": "dCl", "dMy/dp": "dCn", "dMz/dp": "dCm"}, inplace=True)
 
         return cf_sens, cm_sens

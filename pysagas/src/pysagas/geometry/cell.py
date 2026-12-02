@@ -321,14 +321,6 @@ class Cell:
             + ((p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x)) ** 2
         )
 
-        # n = np.empty(3)
-        # A = p0
-        # B = p1
-        # C = p2
-        # n[0] = ((B.y-A.y)*(C.z-A.z) - (B.z-A.z)*(C.y-A.y)) / g**0.5
-        # n[1] = ((B.z-A.z)*(C.x-A.x) - (B.x-A.x)*(C.z-A.z)) / g**0.5
-        # n[2] = ((B.x-A.x)*(C.y-A.y) - (B.y-A.y)*(C.x-A.x)) / g**0.5
-
         M_sense = np.empty((3, 9))
         for row in range(3):
             if row == 0:

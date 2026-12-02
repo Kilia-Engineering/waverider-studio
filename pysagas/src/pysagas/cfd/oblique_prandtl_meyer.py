@@ -379,7 +379,6 @@ class OPM(FlowSolver):
             return sign_beta * b2
 
         # Finally, solve with secant method
-        # beta = sign_beta * secant(func, b1, b2, tol=tolerance)
         root_result = root_scalar(f=func, x0=b1, x1=b2, xtol=tolerance, method="secant")
         if root_result.converged:
             beta = sign_beta * root_result.root

@@ -69,7 +69,6 @@ def add_sens_data(
 
     dist = cdist(pts_xyz, data_xyz)
     min_idx = np.argmin(dist, axis=1)  # index of min distance to data for each cell
-    #  min_dist = np.min(dist, axis=1) # value of min distance to data for each cell
 
     matched_points = 0
     total_points = 0
@@ -83,8 +82,6 @@ def add_sens_data(
             dvdp = np.zeros((9, len(parameters)))
             for pt_idx in range(3):
                 try:
-                    # Optional chack that distance is less than threshold.
-                    #  if np.abs(min_dist[3*cell_idx + pt_idx]) < match_tolerance:
                     matched_data = data.iloc[min_idx[3 * cell_idx + pt_idx]][param_cols]
 
                     # Round off infinitesimally small values
